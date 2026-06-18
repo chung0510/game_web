@@ -1,0 +1,67 @@
+# Scam Quiz - Game nhận diện lừa đảo
+
+## Tổng quan
+Scam Quiz là một trò chơi trực tuyến theo kiểu phòng chơi (multiplayer), nơi người chơi sẽ xem hình ảnh và phân biệt xem đó là "An toàn" hay "Lừa đảo". Người chơi tạo phòng hoặc tham gia bằng mã PIN, chờ đến khi chủ phòng bắt đầu trò chơi.
+
+## Tính năng chính
+- Tạo phòng chơi và nhận mã PIN
+- Tham gia phòng bằng PIN
+- Quản lý người chơi trong lobby
+- Chơi theo lượt câu hỏi với thời gian giới hạn
+- Tính điểm dựa trên tốc độ trả lời
+- Hiển thị bảng xếp hạng cuối trận
+- Hỗ trợ chọn avatar và đặt tên người chơi
+
+## Công nghệ sử dụng
+- Node.js
+- Express
+- Socket.IO
+- HTML/CSS/JavaScript
+- LocalStorage để lưu tên, avatar và thông tin người chơi
+
+## Cấu trúc thư mục
+- `client/` : giao diện người dùng (trang chủ, lobby, game, kết quả)
+- `server/` : server Socket.IO và xử lý logic game
+- `server/data/` : dữ liệu câu hỏi và đáp án
+- `server/socket/` : các handler cho phòng, người chơi và game
+- `server/utils/` : các tiện ích hỗ trợ
+
+## Luồng hoạt động
+1. Người chơi mở trang chủ và nhập tên hoặc chọn avatar.
+2. Người chơi tạo phòng hoặc nhập PIN để vào phòng.
+3. Chủ phòng bắt đầu trò chơi.
+4. Hệ thống gửi câu hỏi theo lượt.
+5. Người chơi chọn đáp án trong thời gian quy định.
+6. Sau mỗi câu, hệ thống hiện đáp án đúng và cập nhật điểm.
+7. Khi kết thúc, hiển thị bảng xếp hạng.
+
+## Hướng dẫn cài đặt
+### 1. Cài đặt dependencies
+```bash
+cd server
+npm install
+```
+
+### 2. Chạy server
+```bash
+npm start
+```
+Sau khi chạy, server sẽ mở tại:
+```text
+http://localhost:3000
+```
+
+## Cách chơi
+- Truy cập giao diện chính qua địa chỉ server.
+- Nhấn **Create** để tạo phòng.
+- Nhấn **Join** để vào phòng bằng mã PIN.
+- Trong lobby, chủ phòng có thể nhấn **Start Game**.
+- Khi trò chơi bắt đầu, hãy chọn đáp án phù hợp với từng hình ảnh.
+
+## Lưu ý
+- Mã PIN được tạo ngẫu nhiên bằng số 6 chữ số.
+- Dữ liệu người chơi được lưu tạm trên trình duyệt bằng `localStorage`.
+- Project hiện tại chạy theo mô hình realtime với Socket.IO nên cần giữ server luôn chạy để chơi được.
+
+## Đóng góp
+Nếu bạn muốn cải thiện dự án, hãy cập nhật logic game, thêm câu hỏi mới hoặc chỉnh sửa giao diện theo nhu cầu.
